@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-go@v5
         with:
           go-version-file: src/go.mod
@@ -36,4 +38,4 @@ jobs:
           shopt -s nullglob
           for f in scripts/*.sh; do bash -n "$f"; done
       - name: Check patch formatting
-        run: git diff --check HEAD^ HEAD || true
+        run: git diff --check "$(git merge-base HEAD origin/main)" HEAD
