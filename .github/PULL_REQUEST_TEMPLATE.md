@@ -12,8 +12,10 @@ Ref: #
 - [ ] EC2 staging (cuando aplique)
 - [ ] Logs/capturas sin secretos adjuntos
 
-**Commit probado:**  
-**Entorno:**  
+**Commit probado:** (anotar SHA)
+
+**Entorno:** (anotar entorno)
+
 **Resultado:** PASS / FAIL / BLOCKED (con motivo)
 
 ## Seguridad y despliegue
