@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <link rel="stylesheet" href="/assets/style.css">
+  <title>Sign in · Audit Hub</title>
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-card">
+      <div class="eyebrow">Linux security state</div>
+      <h1>Audit Hub</h1>
+      <p class="login-copy">Sign in to view monitored servers, security events and incidents.</p>
+      <form id="login-form">
+        <label>Username<input id="username" autocomplete="username" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Sign in</button>
+        <p id="login-error" class="login-error" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <script src="/assets/login.js" defer></script>
+</body>
+</html>
