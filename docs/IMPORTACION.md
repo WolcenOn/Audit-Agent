@@ -13,3 +13,20 @@ Estado: **pendiente de integrar el paquete de código limpio en esta rama**.
 Los scripts antiguos de pruebas de Linux pueden crear usuarios temporales y abrir/cerrar puertos: **ejecutar solo en una EC2 de staging**.
 
 Los resultados antiguos de laboratorio no son evidencia de que la versión actual esté aprobada; crear nuevos informes con fecha, SHA y entorno.
+
+## Importación asistida en Windows PowerShell
+
+Desde la carpeta clonada del repositorio privado:
+
+```powershell
+git switch chore/bootstrap-tfg-v1.8
+.\\tools\\Import-AuditAgentCleanSource.ps1 -Zip "$HOME\\Downloads\\Audit_Agent_importacion_saneada_v1.7.3.zip"
+git diff --cached --stat
+git diff --cached --check
+# Revisa que no hay claves ni información privada antes de confirmar
+git commit -m "chore: import sanitized Audit Agent v1.7.3 source"
+git push origin chore/bootstrap-tfg-v1.8
+```
+
+El script se detiene si el ZIP no contiene `src/go.mod`, detecta rutas inesperadas o el repositorio tiene cambios locales. **No realiza el commit ni el push por defecto**.
+Las CI fallarán hasta que exista `src/go.mod` en la rama. No deben considerarse aprobadas por el mero hecho de publicar los workflows.
