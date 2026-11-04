@@ -2,7 +2,7 @@
 
 Herramienta experimental de monitorización de seguridad para servidores Linux, con agente en Go, publicación de eventos MQTT v5 y panel central Audit Hub (Go + SQLite).
 
-> **Estado:** preparando importación de la base v1.7.3. No se ha completado la validación en AWS EC2 ni se recomienda instalar esta rama en producción.
+> **Estado:** código fuente v1.7.3 integrado desde `main` en la rama de desarrollo, con documentación y CI/E2E en construcción. La validación completa en AWS EC2 está pendiente; esta rama no está aprobada para producción.
 
 ## Objetivo
 
@@ -10,7 +10,7 @@ Complementar los controles de seguridad de una EC2 que aloja una aplicación web
 
 ## Situación del repositorio
 
-La rama chore/bootstrap-tfg-v1.8 contiene documentación de desarrollo y el esqueleto de CI/E2E. **El código fuente original debe importarse desde una copia saneada del paquete v1.7.3** antes de poder ejecutar las pruebas de GitHub Actions.
+La rama `chore/bootstrap-tfg-v1.8` incorpora el código v1.7.3 presente en `main`, la documentación de desarrollo y los workflows de Go y Playwright. Los binarios compilados, resultados históricos del laboratorio y el manifiesto SHA256SUMS antiguo se han excluido de la rama de desarrollo. Se debe seguir revisando los scripts y ejemplos antes de distribuir el proyecto.
 
 - [Cómo importar el código](docs/IMPORTACION.md)
 - [Guía de desarrollo](docs/DESARROLLO.md)
@@ -18,7 +18,7 @@ La rama chore/bootstrap-tfg-v1.8 contiene documentación de desarrollo y el esqu
 - [Seguridad y reporte de vulnerabilidades](SECURITY.md)
 - [Licencias y atribuciones](docs/LICENCIAS.md)
 
-## Desarrollo local (tras importar el código)
+## Desarrollo local
 
     cd src
     go mod download
