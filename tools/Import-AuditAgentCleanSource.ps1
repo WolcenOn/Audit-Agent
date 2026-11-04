@@ -36,12 +36,12 @@ try {
     $files = @(Get-ChildItem -LiteralPath $tmp -File -Recurse)
     if ($files.Count -lt 50) { throw "ZIP inesperado: solo $($files.Count) archivos." }
     foreach ($file in $files) {
-        $relative = $file.FullName.Substring($tmp.Length).TrimStart('\\', '/').Replace('\\','/')
+        $relative = $file.FullName.Substring($tmp.Length).TrimStart([char]92, [char]47).Replace([char]92,'/')
         $valid = $relative -match '^(src|config|docs|scripts)/' -or
-          $relative -match '^[^/]+\\.ps1$' -or
+          $relative -match '^[^/]+[.]ps1$' -or
           $relative -in @('CHANGELOG.md','README-DEPLOY.md')
         if (-not $valid) { throw "Ruta no esperada en ZIP: $relative" }
-        if ($relative -match '(^|/)(\\.env|.*\\.(pem|key|p12|pfx|db|sqlite3?|log))$') {
+        if ($relative -match '(^|/)([.]env|.*[.](pem|key|p12|pfx|db|sqlite3?|log))$') {
             throw "Archivo potencialmente sensible: $relative"
         }
         $textContent = [IO.File]::ReadAllText($file.FullName)
@@ -50,7 +50,7 @@ try {
         }
     }
     foreach ($file in $files) {
-        $relative = $file.FullName.Substring($tmp.Length).TrimStart('\\', '/')
+        $relative = $file.FullName.Substring($tmp.Length).TrimStart([char]92, [char]47)
         $target = Join-Path $root $relative
         $parent = Split-Path -Parent $target
         if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
