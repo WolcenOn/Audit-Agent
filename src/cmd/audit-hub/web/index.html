@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827"><meta name="description" content="Audit Hub security state dashboard">
+  <link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/assets/style.css"><title>Audit Hub</title>
+</head>
+<body>
+<header class="topbar"><div><div class="eyebrow">Linux security state</div><h1>Audit Hub</h1></div><div class="top-actions"><span id="current-user" class="pill neutral">—</span><span id="connection" class="pill neutral">Connecting</span><button id="refresh">Refresh</button><button id="logout">Logout</button></div></header>
+<main>
+  <section class="cards kpis">
+    <article><span>Fleet</span><strong><b id="online-agents">—</b><small> online</small></strong><div id="offline-agents" class="card-foot">— offline</div></article>
+    <article><span>Events · 24h</span><strong id="events-24h">—</strong><div id="events-7d" class="card-foot">— in 7 days</div></article>
+    <article><span>Incidents · 24h</span><strong id="incidents-24h">—</strong><div id="severe-24h" class="card-foot">— high / critical</div></article>
+    <article><span>Fleet security</span><strong id="fleet-score">—</strong><div class="card-foot">Explainable recent-risk score</div></article>
+  </section>
+
+  <section class="panel attack-panel"><div class="panel-head"><div><h2>Authentication & attack signals · 24h</h2><p>SSH access attempts and locally correlated authentication anomalies.</p></div></div>
+    <div class="attack-grid">
+      <div><span>Failed SSH logins</span><strong id="ssh-failed-24h">—</strong></div>
+      <div><span>Successful SSH logins</span><strong id="ssh-success-24h">—</strong></div>
+      <div><span>Root SSH logins</span><strong id="ssh-root-24h">—</strong></div>
+      <div><span>New source IPs</span><strong id="ssh-new-source-24h">—</strong></div>
+      <div><span>Brute-force alerts</span><strong id="bruteforce-24h">—</strong></div>
+    </div>
+  </section>
+
+  <section class="dashboard-grid">
+    <article class="panel chart-panel"><div class="panel-head"><div><h2>Security activity · 24h</h2><p>State-change events received each hour.</p></div></div><div id="timeline-chart" class="line-chart" aria-label="Events per hour"></div></article>
+    <article class="panel"><div class="panel-head"><div><h2>Severity · 24h</h2><p>Distribution of recent events.</p></div></div><div id="severity-bars" class="bar-list"></div></article>
+  </section>
+
+  <section class="dashboard-grid">
+    <article class="panel"><div class="panel-head"><div><h2>Attention required</h2><p>Highest-value signals to review first.</p></div></div><div id="attention" class="attention-list"><div class="empty">Loading…</div></div></article>
+    <article class="panel"><div class="panel-head"><div><h2>Top event types · 7d</h2><p>Most frequent state changes.</p></div></div><div id="top-types" class="bar-list"></div></article>
+  </section>
+
+  <section class="panel"><div class="panel-head"><div><h2>Fleet posture</h2><p>Click an agent to inspect recent activity and score factors.</p></div><span id="hub-version" class="pill neutral">—</span></div>
+    <div class="table-wrap"><table><thead><tr><th>Agent</th><th>Status</th><th>Score</th><th>Events 24h</th><th>High</th><th>Critical</th><th>Last seen</th></tr></thead><tbody id="agents-body"><tr><td colspan="7" class="empty">Loading…</td></tr></tbody></table></div>
+  </section>
+
+  <section class="panel"><div class="panel-head"><div><h2>Incidents</h2><p>Deterministic correlations emitted by agents.</p></div></div><div id="incidents" class="incident-list"><div class="empty">Loading…</div></div></section>
+
+  <section class="panel"><div class="panel-head events-head"><div><h2>Recent events</h2><p>Newest security state changes ingested by the Hub.</p></div><div class="filters"><select id="agent-filter"><option value="">All agents</option></select><input id="type-filter" placeholder="Event type e.g. PORT_OPENED"><button id="apply-filter">Apply</button></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Time</th><th>Severity</th><th>Agent</th><th>Type</th><th>Subject</th></tr></thead><tbody id="events-body"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody></table></div>
+  </section>
+  <p id="updated" class="updated"></p>
+</main>
+<dialog id="agent-dialog"><div class="dialog-head"><div><div class="eyebrow">Agent detail</div><h2 id="detail-name">—</h2></div><button id="close-detail" aria-label="Close">Close</button></div><div id="agent-detail"></div></dialog>
+<script src="/assets/app.js" defer></script>
+</body></html>

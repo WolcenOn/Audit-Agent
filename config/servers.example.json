@@ -1,0 +1,12 @@
+[
+  {
+    "server": "54.87.33.196",
+    "user": "ubuntu",
+    "key": "C:\\ser001.pem",
+    "port": 22,
+    "agent_id": "web-lab-01",
+    "scan_interval": "5min",
+    "mqtt_url": "mqtt://127.0.0.1:1883",
+    "mqtt_topic_prefix": "security"
+  }
+]

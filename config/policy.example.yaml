@@ -1,0 +1,23 @@
+version: 1
+enabled: true
+
+ports:
+  allowed:
+    tcp:
+      - 22
+      - 80
+      - 443
+
+sudo:
+  allowed_users:
+    - ubuntu
+    - deploy
+
+ssh:
+  permit_root_login:
+    allowed:
+      - no
+      - prohibit-password
+  password_authentication:
+    allowed:
+      - no
