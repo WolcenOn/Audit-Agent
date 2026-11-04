@@ -1,0 +1,71 @@
+name: Audit Hub - Playwright E2E
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hub-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: src/go.mod
+          cache-dependency-path: src/go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Mosquitto and curl
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mosquitto curl
+          sudo systemctl start mosquitto
+      - name: Build Hub
+        run: |
+          cd src
+          go mod download
+          go build -o ../audit-hub-ci ./cmd/audit-hub
+      - name: Create ephemeral Hub user and start service
+        shell: bash
+        run: |
+          set -euo pipefail
+          DB="$RUNNER_TEMP/audit-hub-ci.db"
+          PASSWORD="$(openssl rand -hex 24)"
+          echo "PW_TEST_USERNAME=e2e-admin" >> "$GITHUB_ENV"
+          echo "PW_TEST_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
+          export AUDIT_HUB_DB="$DB"
+          printf '%s' "$PASSWORD" | ./audit-hub-ci user add --username e2e-admin --role admin --password-stdin
+          export AUDIT_HUB_LISTEN=127.0.0.1:8080
+          export AUDIT_HUB_MQTT_URL=mqtt://127.0.0.1:1883
+          nohup ./audit-hub-ci > "$RUNNER_TEMP/audit-hub-ci.log" 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/health >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          echo 'Hub no disponible' >&2
+          cat "$RUNNER_TEMP/audit-hub-ci.log"
+          exit 1
+      - name: Install Playwright
+        working-directory: tests/playwright
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Browser tests
+        working-directory: tests/playwright
+        env:
+          CI: 'true'
+          AUDIT_HUB_BASE_URL: http://127.0.0.1:8080
+        run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-evidence
+          path: |
+            tests/playwright/playwright-report/
+            tests/playwright/test-results/
+          retention-days: 14
