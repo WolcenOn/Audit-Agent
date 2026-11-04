@@ -13,6 +13,12 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Confirm Hub source code is imported
+        run: |
+          if [ ! -f src/go.mod ] || [ ! -f src/cmd/audit-hub/main.go ]; then
+            echo "::error title=Import pending::Hub source is missing. Import the clean v1.7.3 ZIP using docs/IMPORTACION.md."
+            exit 1
+          fi
       - uses: actions/setup-go@v5
         with:
           go-version-file: src/go.mod
