@@ -1,0 +1,47 @@
+name: Audit Agent - Go CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    name: Go build, test and vet
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Confirm source code is imported
+        run: |
+          if [ ! -f src/go.mod ]; then
+            echo "::error title=Import pending::Missing src/go.mod. Import the clean v1.7.3 ZIP into chore/bootstrap-tfg-v1.8 using docs/IMPORTACION.md."
+            exit 1
+          fi
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: src/go.mod
+          cache-dependency-path: src/go.sum
+      - name: Install dependencies
+        run: cd src && go mod download
+      - name: Verify formatting
+        run: |
+          files="$(gofmt -l src)"
+          if [ -n "$files" ]; then printf 'Go files not formatted:\n%s\n' "$files"; exit 1; fi
+      - name: Analyze
+        run: cd src && go vet ./...
+      - name: Unit and race tests
+        run: cd src && go test -race ./...
+      - name: Build binaries
+        run: cd src && go build ./cmd/audit-agent && go build ./cmd/audit-hub
+      - name: Validate shell scripts
+        run: |
+          shopt -s nullglob
+          for f in scripts/*.sh; do bash -n "$f"; done
+      - name: Check patch formatting
+        run: git diff --check "$(git merge-base HEAD origin/main)" HEAD
